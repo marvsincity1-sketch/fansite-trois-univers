@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trois Univers — Soutenance Fansite</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #141719; color: #f5f3ed; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: .48; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .55rem 1rem; padding: .7rem clamp(1rem, 4vw, 3rem);
+      background: #171b1d; border-bottom: 1px solid #42494d;
+    }
+    .toolbar nav, .controls { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .toolbar button, .controls button, .action {
+      border: 1px solid #68757b; border-radius: .5rem; padding: .48rem .7rem;
+      color: inherit; background: transparent;
+    }
+    .toolbar button[aria-current="step"] { background: #f5f3ed; color: #171b1d; }
+    .slide {
+      --accent: #aee0d8;
+      min-height: calc(100vh - 8rem);
+      padding: clamp(1.7rem, 5vw, 5rem) clamp(1rem, 7vw, 8rem);
+      background: radial-gradient(ellipse at top right, #24413e, #141719 64%);
+    }
+    .slide[hidden] { display: none; }
+    .basket {
+      --accent: #ffd471;
+      background: radial-gradient(ellipse at top right, #5b3526, #21171a 65%);
+    }
+    .surf {
+      --accent: #066576; color: #1b2d33; background: #eaf2f4; color-scheme: light;
+    }
+    .metal {
+      --accent: #e9c5ff;
+      background: radial-gradient(ellipse at 70% 0, #4d2c67, #171220 65%);
+    }
+    .eyebrow {
+      color: var(--accent); margin: 0 0 .6rem;
+      font-weight: 750; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 {
+      font-family: Georgia, serif; font-weight: 500; line-height: 1.04;
+      font-size: clamp(2.3rem, 6vw, 5.2rem); margin-bottom: 1rem;
+    }
+    h3 { font-size: clamp(1.08rem, 2vw, 1.35rem); margin-bottom: .5rem; }
+    p, li, dd { line-height: 1.55; }
+    .lead { max-width: 62ch; font-size: clamp(1rem, 2vw, 1.3rem); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; }
+    .tile, .panel {
+      min-width: 0; border: 1px solid #ffffff38; border-radius: .8rem;
+      background: #ffffff0b; padding: clamp(.9rem, 2vw, 1.5rem);
+    }
+    .tile { color: inherit; text-align: left; }
+    .tile:hover, .tile:focus-visible { background: #ffffff1b; }
+    .tile strong, .tile small { display: block; }
+    .tile strong { font: 1.45rem Georgia, serif; margin: .65rem 0 .25rem; }
+    .oval { display: block; width: min(100%, 13rem); aspect-ratio: 2; border-radius: 50%; }
+    .oval-surf {
+      background: repeating-radial-gradient(ellipse at 0 105%, #073e55 0 12%, #6bc4cb 13% 16%, #176d84 17% 26%);
+    }
+    .oval-basket {
+      background: repeating-linear-gradient(35deg, #ba651f 0 12%, #9c4b20 12% 14%, #d9933b 14% 26%);
+    }
+    .oval-metal {
+      background: radial-gradient(ellipse at 50% 110%, #f2cefb, #9871bf 24%, #431c65 48%, #191221 76%);
+    }
+    .surf .panel, .surf details { border: 1px solid #a7bdc4; background: #fff; }
+    .surf h2 { border-bottom: 1px solid #a7bdc4; padding-bottom: .35rem; }
+    .surf dt { font-weight: 750; color: var(--accent); }
+    .surf dd { margin: 0 0 .75rem; }
+    details { margin-top: .9rem; padding: .7rem; border: 1px solid #ffffff38; border-radius: .55rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin: .65rem 0 0; }
+    pre {
+      margin: .8rem 0 0; padding: .8rem; border-radius: .5rem;
+      font-size: clamp(.78rem, 1.5vw, 1rem); background: #15181b; color: #e7ede9;
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .action { color: var(--accent); margin-bottom: .8rem; }
+    .controls { justify-content: space-between; align-items: center; padding: .75rem clamp(1rem, 4vw, 3rem); }
+    output { display: block; min-height: 3rem; }
+    @media (max-width: 42rem) {
+      .grid, .split { grid-template-columns: 1fr; }
+      .oval { width: 8rem; }
+    }
+    @media print {
+      body { background: white; }
+      .toolbar, .controls, .action { display: none; }
+      .slide, .slide[hidden] {
+        display: block; color: #111; background: white; min-height: auto; break-after: page;
+      }
+      .slide:last-of-type { break-after: auto; }
+      .eyebrow { color: #444; }
+      .tile, .panel { border-color: #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <strong>Trois Univers</strong>
+    <nav aria-label="Chapitres de la soutenance">
+      <button type="button" data-go="0" aria-current="step">Accueil</button>
+      <button type="button" data-go="1">Projet</button>
+      <button type="button" data-go="2">Basket</button>
+      <button type="button" data-go="3">Surf</button>
+      <button type="button" data-go="4">Nightwish</button>
+      <button type="button" data-go="5">Démo</button>
+    </nav>
+    <button type="button" id="fullscreen" hidden>Plein écran</button>
+  </header>
+
+  <main>
+    <section class="slide" aria-labelledby="titre-accueil">
+      <p class="eyebrow">La Plateforme · Projet Fansite</p>
+      <h1 id="titre-accueil" tabindex="-1">La vague, le sport,<br>la scène.</h1>
+      <p class="lead">Un accueil commun ouvre sur trois mini-sites. Chaque univers garde sa façon de raconter son sujet.</p>
+      <div class="grid">
+        <button class="tile" type="button" data-go="2">
+          <span class="oval oval-basket" aria-hidden="true"></span>
+          <strong>LeBron James</strong><small>Aly Badara Diane · Basket</small>
+        </button>
+        <button class="tile" type="button" data-go="3">
+          <span class="oval oval-surf" aria-hidden="true"></span>
+          <strong>Kelly Slater</strong><small>Mohamed Ayoub Mathlouthie · Surf</small>
+        </button>
+        <button class="tile" type="button" data-go="4">
+          <span class="oval oval-metal" aria-hidden="true"></span>
+          <strong>Nightwish</strong><small>Benoit Reynaud · Metal symphonique</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="titre-projet" hidden>
+      <p class="eyebrow">Benoit · Accueil et intégration</p>
+      <h2 id="titre-projet" tabindex="-1">Comment les pages se rejoignent</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>Un accueil pour les trois fansites</h3>
+          <p>Les cartes, le menu et le pied de page permettent de retrouver chaque univers. Le menu mobile se replie et les cartes se réorganisent selon la largeur.</p>
+          <h3>Une difficulté d’intégration</h3>
+          <p>Dans le dossier Basket, <code>index.html</code> désigne l’accueil Basket et <code>../index.html</code> remonte vers Trois Univers. Ce changement d’un niveau explique le retour vers la mauvaise page.</p>
+        </div>
+        <div class="panel">
+          <h3>Organisation du projet</h3>
+          <pre>index.html
+styles.css
+fansite1/   Basket
+fansite2/   Surf
+fansite3/   Nightwish</pre>
+          <p>HTML pour structurer, CSS pour adapter la mise en page, JavaScript pour la pioche Nightwish.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide basket" aria-labelledby="titre-basket" hidden>
+      <p class="eyebrow">Aly · Basket</p>
+      <h2 id="titre-basket" tabindex="-1">LeBron James</h2>
+      <p class="lead">L’univers Basket relie l’histoire de LeBron, son palmarès et les événements à une galerie de photos et de vidéos.</p>
+      <div class="grid">
+        <div class="panel"><h3>Galerie adaptative</h3><p>Les images utilisent une grille dont le nombre de colonnes varie avec la largeur disponible.</p></div>
+        <div class="panel"><h3>Effets visuels</h3><p>La galerie réagit au survol et les sections utilisent une animation d’apparition.</p></div>
+        <div class="panel"><h3>Vidéo</h3><p>Le lecteur conserve un cadre 16:9. L’image de couverture s’affiche avant la lecture.</p></div>
+      </div>
+      <details>
+        <summary>Jeu d’essai · la grille de la galerie</summary>
+        <pre>grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));</pre>
+        <p>Réduire la fenêtre pendant la démo. Quand deux colonnes ne tiennent plus, les images passent sur une colonne.</p>
+      </details>
+    </section>
+
+    <section class="slide surf" aria-labelledby="titre-surf" hidden>
+      <p class="eyebrow">Mohamed Ayoub · SlaterPedia</p>
+      <h2 id="titre-surf" tabindex="-1">Kelly Slater</h2>
+      <div class="split">
+        <article class="panel">
+          <h3>Un article avec plusieurs portes d’entrée</h3>
+          <p>Le sommaire et l’infobox permettent de parcourir la biographie, le palmarès et la frise. Les archives et la galerie prolongent l’article.</p>
+          <details>
+            <summary>Jeu d’essai · le menu mobile</summary>
+            <p>Le site utilise les balises <code>details</code> et <code>summary</code> pour ouvrir le menu. Le CSS sélectionne le menu mobile ou le menu de bureau selon la largeur.</p>
+            <p>Passer en affichage mobile, ouvrir le menu, puis rejoindre Galerie et médias.</p>
+          </details>
+        </article>
+        <aside class="panel" aria-label="Fiche Kelly Slater">
+          <h3>En bref</h3>
+          <dl>
+            <dt>Palmarès</dt><dd>11 titres mondiaux.</dd>
+            <dt>Compétition</dt><dd>56ᵉ victoire sur le circuit à Pipeline en 2022.</dd>
+            <dt>Galerie</dt><dd>Pipeline, Lower Trestles et Surf Ranch dans le carnet de spots.</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="slide metal" aria-labelledby="titre-metal" hidden>
+      <p class="eyebrow">Benoit · Metal symphonique</p>
+      <h2 id="titre-metal" tabindex="-1">Nightwish</h2>
+      <p class="lead">De la cabane à la scène, le mini-site suit l’histoire du groupe, ses voix et sa musique.</p>
+      <div class="split">
+        <div class="panel">
+          <h3>Jeu d’essai · Pioche une escale</h3>
+          <p>Ce bouton reprend le principe du site. À chaque clic, le script écarte le résultat précédent avant de tirer au hasard.</p>
+          <button class="action" type="button" id="draw">Pioche une escale</button>
+          <output id="result" aria-live="polite">Trois escales sont disponibles.</output>
+        </div>
+        <div class="panel">
+          <h3>À montrer sur le site</h3>
+          <ol>
+            <li>Cliquer deux fois sur la pioche.</li>
+            <li>Ouvrir la destination proposée.</li>
+            <li>Sur mobile, parcourir la galerie des voix par défilement horizontal.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-labelledby="titre-demo" hidden>
+      <p class="eyebrow">Démonstration et questions</p>
+      <h2 id="titre-demo" tabindex="-1">Du diaporama au site</h2>
+      <div class="split">
+        <div class="panel">
+          <h3>Parcours à montrer</h3>
+          <ol>
+            <li>Ouvrir l’accueil Trois Univers et présenter ses trois cartes.</li>
+            <li>Tester la galerie Basket à deux largeurs.</li>
+            <li>Ouvrir le menu mobile Surf et parcourir le carnet de spots.</li>
+            <li>Tirer une escale Nightwish et suivre le lien proposé.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Ce qu’on améliorerait ensuite</h3>
+          <p>Alléger les vidéos, vérifier les crédits des médias et harmoniser les liens de retour vers l’accueil commun.</p>
+          <p><strong>Merci de votre attention.</strong></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="controls" aria-label="Commandes de présentation">
+    <button type="button" id="prev" disabled>← Précédent</button>
+    <span id="progress" aria-live="polite">1 / 6</span>
+    <button type="button" id="next">Suivant →</button>
+  </footer>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const chapterButtons = [...document.querySelectorAll('nav [data-go]')];
+    const previous = document.querySelector('#prev');
+    const next = document.querySelector('#next');
+    const progress = document.querySelector('#progress');
+    let current = 0;
+
+    function show(index) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      chapterButtons.forEach((button, i) => {
+        if (i === index) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      progress.textContent = `${index + 1} / ${slides.length}`;
+      slides[index].querySelector('h1, h2').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('[data-go]').forEach(button => {
+      button.addEventListener('click', () => show(Number(button.dataset.go)));
+    });
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target.closest('button, a, summary, input, textarea, select, [contenteditable]')) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    const fullscreen = document.querySelector('#fullscreen');
+    if (document.fullscreenEnabled) {
+      fullscreen.hidden = false;
+      fullscreen.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        } catch {
+          fullscreen.hidden = true;
+        }
+      });
+      document.addEventListener('fullscreenchange', () => {
+        fullscreen.textContent = document.fullscreenElement ? 'Quitter le plein écran' : 'Plein écran';
+      });
+    }
+
+    const stops = ['Histoire du groupe', 'Galerie des voix', 'Musique et albums'];
+    const result = document.querySelector('#result');
+    let last;
+    document.querySelector('#draw').addEventListener('click', () => {
+      const choices = stops.filter(stop => stop !== last);
+      last = choices[Math.floor(Math.random() * choices.length)];
+      result.textContent = `Escale tirée · ${last}`;
+    });
+  </script>
+</body>
+</html>

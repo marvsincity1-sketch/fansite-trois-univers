@@ -1,0 +1,142 @@
+:root {
+  --nuit: #141d2c;
+  --panneau: #1d2939;
+  --papier: #f3e8de;
+  --cuivre: #edaf88;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--nuit);
+  color: var(--papier);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+header, main, footer {
+  width: 100%;
+  padding-inline: clamp(1rem, 4vw, 5rem);
+}
+
+header, footer { padding-block: 1rem; }
+header { border-bottom: 1px solid var(--cuivre); }
+footer { border-top: 1px solid var(--cuivre); margin-top: 3rem; }
+nav { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; }
+a { color: var(--cuivre); text-decoration: none;}
+a[aria-current="page"] { color: var(--papier); font-weight: bold; }
+:focus-visible { outline: 3px solid var(--cuivre); outline-offset: 4px; }
+.evitement { position: fixed; left: 1rem; top: .5rem; transform: translateY(-200%); background: var(--nuit); }
+.evitement:focus { transform: none; }
+.signature { display: inline-block; margin-bottom: .55rem; font-family: Georgia, serif; }
+
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { font-size: clamp(2.8rem, 9vw, 6rem); margin: 2rem 0 1.4rem; overflow-wrap: anywhere; }
+h1 span { display: block; color: var(--cuivre); font-size: clamp(1.2rem, 3vw, 2.2rem); margin-top: .35rem; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); }
+section { margin-block: 2rem; }
+.intro { max-width: 56ch; font-size: 1.15rem; }
+figure { margin: 0; }
+img { display: block; width: 100%; object-fit: cover; background: var(--panneau); }
+figcaption { font-size: .8rem; margin-top: .5rem; }
+.panorama img { aspect-ratio: 16 / 9; border: 1px solid var(--cuivre); }
+.grille { display: grid; gap: 1rem; }
+.grille article { min-width: 0; background: var(--panneau); padding: 1rem; border-top: 2px solid var(--cuivre); }
+.carte-photo img { aspect-ratio: 2 / 1; border-radius: 50%; }
+.portrait img { aspect-ratio: 4 / 3; object-position: center 25%; }
+.section-titre { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
+button, input, textarea { font: inherit; }
+button { background: var(--cuivre); color: var(--nuit); padding: .45rem .8rem; border: 0; border-radius: .2rem; cursor: pointer; }
+#tirage:not(:empty) { padding: .75rem; margin-bottom: 1rem; border-inline-start: 3px solid var(--cuivre); }
+fieldset { max-width: 34rem; min-width: 0; display: grid; gap: .5rem; }
+fieldset button { justify-self: start; }
+
+@media (min-width: 720px) {
+
+  .grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--nuit);
+}
+
+.evitement { z-index: 6; }
+main[id], main [id] { scroll-margin-top: 6rem; }
+
+.navigation-bureau { display: none; }
+
+.menu-nightwish { margin: 0; }
+
+.menu-nightwish summary {
+  padding: .65rem .85rem;
+  border: 1px solid var(--cuivre);
+  border-radius: .5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu-nightwish summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-nightwish[open] nav {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: 65vh;
+  overflow: auto;
+  display: grid;
+  padding: .5rem .85rem;
+  background: var(--panneau);
+  border-radius: 0 0 .5rem .5rem;
+}
+
+.menu-nightwish[open] nav a {
+  padding-block: .45rem;
+}
+
+@media (min-width: 720px) {
+  .menu-nightwish { display: none; }
+  .navigation-bureau { display: flex; }
+}
+
+main { flex: 1; }
+main > section > p { max-width: 72ch; }
+.panorama img { max-height: 76svh; object-position: center 35%; }
+.pied-site { background: var(--panneau); }
+.pied-reperes { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.pied-navigation { margin-top: .85rem; }
+.encadre { background: var(--panneau); border-inline-start: 3px solid var(--cuivre); padding: 1rem; }
+.encadre > h2 { margin-top: 0; }
+.encadre summary { cursor: pointer; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (width < 720px) {
+  .pied-navigation { display: none; }
+  .galerie-voix {
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 24rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: .4rem .25rem 1rem;
+  }
+  .galerie-voix article { scroll-snap-align: start; }
+}
+
+.signature img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    background: transparent;
+}
